@@ -983,6 +983,10 @@ export default {
     this.getDicts('evidence_media_type').then((response) => {
       this.mediaCateOptions = response.data
     })
+  },
+  activated() {
+    // keep-alive 缓存的组件重新激活时刷新列表(点击左侧菜单切换回来时触发)
+    this.getList()
     this.getDicts('relation_status').then((response) => {
       this.relationStatusOptions = response.data
     })
